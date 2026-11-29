@@ -592,3 +592,5 @@ h1, h2, h3, h4, p, figcaption, footer,
 .hero-column { max-width: none; width: 100%; }
 .hero-lockup { justify-content: flex-start; }
 .hero-title-block { width: 100%; }
+
+.publication-title { text-align: center !important; }
