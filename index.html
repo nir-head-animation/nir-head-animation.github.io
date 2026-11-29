@@ -27,7 +27,7 @@
       defer
       src="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.24/dist/js/bulma-carousel.min.js"
     ></script>
-    <script defer src="assets/main.js?v=20261129-pipeline-title"></script>
+    <script defer src="assets/main.js?v=20261129-description"></script>
   </head>
   <body>
     <section class="hero">
@@ -76,7 +76,7 @@
           <div class="column abstract-column">
             <h2 class="title is-3">Abstract</h2>
             <div class="content has-text-justified abstract-copy">
-<p>Reconstructing animatable 3D full-head avatars from a single image is challenging, as the reconstructed avatar must preserve the subject’s identity while accurately reproducing target facial expressions and recovering complete high-fidelity head appearance. Existing one-shot avatar methods typically animate avatars directly from representations reconstructed from the input image. Since the input image inevitably contains facial expressions, the reconstructed representation often entangles identity with source expressions, leading to residual source-expression leakage that interferes with target motion during reenactment. To address this issue, we propose a Neutral Identity Representation (NIR) for single-image head animation. Instead of directly animating the reconstructed source avatar, our method first restores the input head into the NIR, a canonical expression-neutral identity state that removes expression-dependent variations while preserving identity-specific geometry and appearance. This representation serves as the identity-only foundation for subsequent animation, preventing source-expression interference when new expressions are introduced. Based on the NIR, we transfer target facial motion through 3DMM-guided deformation and identity-aware geometric refinement. To achieve high-fidelity reconstruction, we introduce an iterative diffusion-guided refinement process that progressively enhances the rendered geometry and appearance details. We further employ a bias-sink training strategy to jointly leverage monocular video data and multi-view datasets, enabling complete full-head reconstruction while retaining effective motion supervision. Experiments demonstrate that our approach significantly reduces source-expression leakage and achieves more accurate, identity-consistent, and high-fidelity full-head reenactment compared with existing one-shot avatar methods.</p>
+<p>Reconstructing animatable 3D head avatars from a single image is challenging, as the reconstructed avatar must preserve the subject’s identity while accurately reproducing target facial expressions. Existing one-shot avatar methods typically animate avatars directly from representations reconstructed from the input image. Since the input image inevitably contains facial expressions, the reconstructed representation often entangles identity with source expressions, leading to residual source-expression leakage that interferes with target motion during reenactment. To address this issue, we propose a Neutral Identity Representation (NIR) for single-image head animation. Instead of directly animating the reconstructed source avatar, our method first restores the input head into the NIR, a canonical expression-neutral identity state that removes expression-dependent variations while preserving identity-specific geometry and appearance. This representation serves as the identity-only foundation for subsequent animation, preventing source-expression interference when new expressions are introduced. Based on the NIR, we transfer target facial motion through 3DMM-guided deformation and identity-aware geometric refinement. To achieve high-fidelity reconstruction, we introduce an iterative diffusion-guided refinement process that progressively enhances the rendered geometry and appearance details. We further employ a bias-sink training strategy to jointly leverage monocular video data and multi-view datasets, retaining effective motion supervision. Experiments demonstrate that our approach significantly reduces source-expression leakage and achieves more accurate, identity-consistent, and high-fidelity head reenactment compared with existing one-shot avatar methods.</p>
             </div>
           </div>
         </div>
@@ -89,7 +89,7 @@
           <h2 class="title is-3 section-title">Method</h2>
           <div id="method-primary"></div>
           <h2 id="method-primary-caption" class="subtitle is-max-desktop section-caption">
-            Given a source portrait and a driving image, our method first reconstructs an expression-neutral full-head Gaussian avatar as the Neutral Identity Representation (NIR). During joint monocular and multi-view training, bias-sink tokens z2D and z3D separate dataset-specific biases and support complete full-head reconstruction. The NIR is further enhanced through iterative diffusion-guided Gaussian refinement before target facial motion is applied through an identity-aware deformation decoder, producing faithful and identity-consistent reenactment across expressions and viewpoints.
+            Given a source portrait and a driving image, our method first reconstructs an expression-neutral Gaussian head avatar as the Neutral Identity Representation (NIR). During joint monocular and multi-view training, bias-sink tokens z2D and z3D separate dataset-specific biases. The NIR is further enhanced through iterative diffusion-guided Gaussian refinement before target facial motion is applied through an identity-aware deformation decoder, producing faithful and identity-consistent reenactment across expressions and viewpoints.
           </h2>
         </div>
       </div>
@@ -200,7 +200,7 @@
 <div id="latest-update">
 <section id="updated-results">
 <div class="container">
-<h2>Full-Head Reconstruction and Animation</h2>
+<h2>Reconstruction and Animation</h2>
 <p class="intro">A single portrait provides the identity; image or video drivers provide the motion.</p>
 <figure class="">
 <video controls muted loop playsinline preload="none" poster="assets/update/video-1.jpg">
@@ -212,7 +212,7 @@
 <video controls muted loop playsinline preload="none" poster="assets/update/video-2.jpg">
 <source src="assets/update/video-2-animation.mp4" type="video/mp4">
 </video>
-<figcaption>Animation of the reconstructed full-head avatar.</figcaption>
+<figcaption>Animation of the reconstructed head avatar.</figcaption>
 </figure>
 </div>
 </section>
