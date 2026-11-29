@@ -89,8 +89,8 @@ const pageConfig = {
     carouselB: [],
   },
   expressionRemoval: {
-    rowTop: "Top row: source images with expression.",
-    rowBottom: "Bottom row: expression-neutral results.",
+    rowTop: "",
+    rowBottom: "",
     caption: "",
     slides: [
       {
