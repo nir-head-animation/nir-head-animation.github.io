@@ -10,10 +10,10 @@ const pageConfig = {
   method: {
     primary: {
       kind: "image",
-      src: "assets/media/images/method-2.png",
+      src: "assets/media/images/method-current.svg",
       poster: "",
       caption:
-        "Pipeline overview: Given a single source image, our method reconstructs a Neutral Identity Representation (NIR), an expression-neutral Gaussian head that removes transient facial motions while preserving identity-specific geometry and appearance. Expressions from the driving image are then transferred through 3DMM-based motion parameters with identity-aware refinement, enabling natural and identity-consistent reenactment across diverse expressions.",
+        "Given a source portrait and a driving image, our method first reconstructs an expression-neutral full-head Gaussian avatar as the Neutral Identity Representation (NIR). During joint monocular and multi-view training, bias-sink tokens z2D and z3D separate dataset-specific biases and support complete full-head reconstruction. The NIR is further enhanced through iterative diffusion-guided Gaussian refinement before target facial motion is applied through an identity-aware deformation decoder, producing faithful and identity-consistent reenactment across expressions and viewpoints.",
     },
     secondary: {
       title: "Dynamic Pipeline",

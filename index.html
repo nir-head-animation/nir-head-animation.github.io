@@ -27,7 +27,7 @@
       defer
       src="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.24/dist/js/bulma-carousel.min.js"
     ></script>
-    <script defer src="assets/main.js?v=20261129-labels"></script>
+    <script defer src="assets/main.js?v=20261129-method"></script>
   </head>
   <body>
     <section class="hero">
@@ -89,11 +89,7 @@
           <h2 class="title is-3 section-title">Method</h2>
           <div id="method-primary"></div>
           <h2 id="method-primary-caption" class="subtitle is-max-desktop section-caption">
-            Pipeline overview: Given a single source image, our method reconstructs a Neutral Identity
-            Representation (NIR), an expression-neutral Gaussian head that removes transient facial motions while
-            preserving identity-specific geometry and appearance. Expressions from the driving image are then
-            transferred through 3DMM-based motion parameters with identity-aware refinement, enabling natural and
-            identity-consistent reenactment across diverse expressions.
+            Given a source portrait and a driving image, our method first reconstructs an expression-neutral full-head Gaussian avatar as the Neutral Identity Representation (NIR). During joint monocular and multi-view training, bias-sink tokens z2D and z3D separate dataset-specific biases and support complete full-head reconstruction. The NIR is further enhanced through iterative diffusion-guided Gaussian refinement before target facial motion is applied through an identity-aware deformation decoder, producing faithful and identity-consistent reenactment across expressions and viewpoints.
           </h2>
         </div>
       </div>
