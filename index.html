@@ -21,14 +21,7 @@
 </nav>
 </header>
 <main>
-<div class="container hero">
-<figure>
-<a href="assets/update/teaser.png" target="_blank" aria-label="Enlarge Reenactment across source identities and driving expressions">
-<img src="assets/update/teaser.png" alt="Reenactment across source identities and driving expressions" loading="lazy">
-</a>
-<figcaption>Given a single portrait, we reconstruct an expression-neutral full-head Gaussian avatar, refine its appearance, and transfer the target motion through identity-aware deformation.</figcaption>
-</figure>
-</div>
+
 <section id="abstract">
 <div class="container">
 <h2>Abstract</h2>
@@ -56,12 +49,7 @@
 <section id="method">
 <div class="container">
 <h2>Method</h2>
-<figure>
-<a href="assets/update/pipeline.png" target="_blank" aria-label="Enlarge NIR reconstruction, iterative refinement, and expression driving pipeline">
-<img src="assets/update/pipeline.png" alt="NIR reconstruction, iterative refinement, and expression driving pipeline" loading="lazy">
-</a>
-<figcaption>The source encoder fuses identity, geometry, and motion features to reconstruct a neutral Gaussian head. Iterative refinement improves its appearance before the target expression is applied.</figcaption>
-</figure>
+
 <div class="method-grid">
 <article>
 <h3>Neutral identity reconstruction</h3>
@@ -82,23 +70,7 @@
 </div>
 </div>
 </section>
-<section id="neutral">
-<div class="container">
-<h2>Neutral Identity Representation</h2>
-<figure>
-<a href="assets/update/neutralization.png" target="_blank" aria-label="Enlarge Source portraits and their expression-neutral reconstructed heads">
-<img src="assets/update/neutralization.png" alt="Source portraits and their expression-neutral reconstructed heads" loading="lazy">
-</a>
-<figcaption>Top: source images. Bottom: reconstructed neutral heads, with source pose and expression removed while preserving identity.</figcaption>
-</figure>
-<figure>
-<a href="assets/update/transfer.png" target="_blank" aria-label="Enlarge Portrait4D-v2 and HunyuanPortrait with original versus neutralized source images">
-<img src="assets/update/transfer.png" alt="Portrait4D-v2 and HunyuanPortrait with original versus neutralized source images" loading="lazy">
-</a>
-<figcaption>Neutralized source renders also improve the displayed reenactment examples from Portrait4D-v2 and HunyuanPortrait.</figcaption>
-</figure>
-</div>
-</section>
+
 <section id="comparisons">
 <div class="container">
 <h2>Comparisons</h2>
@@ -114,37 +86,11 @@
 </video>
 <figcaption>Reenactment comparison with LAM.</figcaption>
 </figure>
-<figure>
-<a href="assets/update/flexavatar.png" target="_blank">
-<img src="assets/update/flexavatar.png" alt="Reenactment and back-head reconstruction compared with FlexAvatar" loading="lazy">
-</a>
-<figcaption>Comparison with FlexAvatar on cross-identity reenactment and back-head reconstruction.</figcaption>
-</figure>
-<figure>
-<a href="assets/update/full-head.png" target="_blank" aria-label="Enlarge Full-head comparison with HQ-Head, ID-Sculpt, and FaceLift">
-<img src="assets/update/full-head.png" alt="Full-head comparison with HQ-Head, ID-Sculpt, and FaceLift" loading="lazy">
-</a>
-<figcaption>Frontal, side, and back views compare reconstruction quality with HQ-Head, ID-Sculpt, and FaceLift.</figcaption>
-</figure>
+
+
 </div>
 </section>
-<section id="refinement">
-<div class="container">
-<h2>Iterative Refinement</h2>
-<figure>
-<a href="assets/update/refinement.png" target="_blank" aria-label="Enlarge Full model compared with no iterative diffusion-guided refinement">
-<img src="assets/update/refinement.png" alt="Full model compared with no iterative diffusion-guided refinement" loading="lazy">
-</a>
-<figcaption>Iterative diffusion-guided refinement improves the appearance of both visible facial regions and the back of the head.</figcaption>
-</figure>
-<figure>
-<a href="assets/update/iterations.png" target="_blank" aria-label="Enlarge Appearance over successive refinement iterations">
-<img src="assets/update/iterations.png" alt="Appearance over successive refinement iterations" loading="lazy">
-</a>
-<figcaption>Progression from the initial reconstruction through successive refinement rounds.</figcaption>
-</figure>
-</div>
-</section>
+
 <section id="evaluation">
 <div class="container">
 <h2>Evaluation</h2>
@@ -330,12 +276,7 @@
 </table>
 </div>
 <h3>Ablation study</h3>
-<figure>
-<a href="assets/update/ablation.png" target="_blank" aria-label="Enlarge Effect of removing the expression refiner, identity injection, or neutral reconstruction">
-<img src="assets/update/ablation.png" alt="Effect of removing the expression refiner, identity injection, or neutral reconstruction" loading="lazy">
-</a>
-<figcaption>The full model is compared with individual components removed.</figcaption>
-</figure>
+
 <div class="table-scroll" tabindex="0" role="region" aria-label="Ablation results">
 <table>
 <caption>Self reenactment on VFHQ</caption>
