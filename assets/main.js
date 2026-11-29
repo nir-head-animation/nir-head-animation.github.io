@@ -16,7 +16,7 @@ const pageConfig = {
         "Given a source portrait and a driving image, our method first reconstructs an expression-neutral full-head Gaussian avatar as the Neutral Identity Representation (NIR). During joint monocular and multi-view training, bias-sink tokens z2D and z3D separate dataset-specific biases and support complete full-head reconstruction. The NIR is further enhanced through iterative diffusion-guided Gaussian refinement before target facial motion is applied through an identity-aware deformation decoder, producing faithful and identity-consistent reenactment across expressions and viewpoints.",
     },
     secondary: {
-      title: "Dynamic Pipeline",
+      title: "",
       kind: "video",
       src: "assets/media/videos/dynamic_pipeline_overview.mp4",
       poster: "assets/media/images/dynamic_pipeline_overview_poster.png",
