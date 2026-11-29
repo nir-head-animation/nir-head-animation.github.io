@@ -196,30 +196,6 @@
     </section>
 
 <div id="latest-update">
-<section id="updated-method">
-<div class="container">
-<h2>Updated Method</h2>
-
-<div class="method-grid">
-<article>
-<h3>Neutral identity reconstruction</h3>
-<p>DINOv2 identity features, 3DMM geometry, and PDFGC motion features are fused to predict an expression-neutral Gaussian avatar. Same-identity consistency and an ArcFace identity constraint separate transient expressions from identity.</p>
-</article>
-<article>
-<h3>Iterative diffusion-guided refinement</h3>
-<p>Render multiple views, enhance them with SDEdit, and optimize the Gaussian avatar against the enhanced images. Repeating this process improves appearance across viewpoints while keeping the neutral facial state fixed.</p>
-</article>
-<article>
-<h3>Identity-aware animation</h3>
-<p>3DMM vertex displacements provide coarse motion. An identity-conditioned refiner uses target motion features to predict residual Gaussian deformation for detailed expression transfer.</p>
-</article>
-<article>
-<h3>Joint monocular and multi-view training</h3>
-<p>Following FlexAvatar, separate bias-sink embeddings distinguish monocular video and multi-view supervision. The multi-view embedding is used at inference to support complete full-head reconstruction.</p>
-</article>
-</div>
-</div>
-</section>
 <section id="updated-results">
 <div class="container">
 <h2>New Full-Head Reconstruction and Animation Results</h2>
