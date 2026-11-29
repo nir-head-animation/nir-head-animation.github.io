@@ -544,3 +544,8 @@ body {
 #latest-update .ours th{font-weight:700}
 #latest-update .note{font-size:15px;color:#555}
 @media(max-width:650px){#latest-update section{padding:36px 16px}#latest-update .method-grid{grid-template-columns:1fr}#latest-update h2{font-size:1.65rem}}
+
+/* Compact abstract, with the full text unchanged. */
+.abstract-column { flex: none; width: 100%; }
+.abstract-copy { font-size: 0.875rem; line-height: 1.4; }
+.abstract-copy p { margin: 0; }

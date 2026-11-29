@@ -22,7 +22,7 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.24/dist/css/bulma-carousel.min.css"
     />
-    <link rel="stylesheet" href="assets/styles.css?v=20261129-restore" />
+    <link rel="stylesheet" href="assets/styles.css?v=20261129-abstract" />
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.24/dist/js/bulma-carousel.min.js"
@@ -67,7 +67,7 @@
     <section class="section hero is-light">
       <div class="container is-max-desktop">
         <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
+          <div class="column abstract-column">
             <h2 class="title is-3">Abstract</h2>
             <div class="content has-text-justified abstract-copy">
 <p>Reconstructing animatable 3D full-head avatars from a single image is challenging, as the reconstructed avatar must preserve the subject’s identity while accurately reproducing target facial expressions and recovering complete high-fidelity head appearance. Existing one-shot avatar methods typically animate avatars directly from representations reconstructed from the input image. Since the input image inevitably contains facial expressions, the reconstructed representation often entangles identity with source expressions, leading to residual source-expression leakage that interferes with target motion during reenactment. To address this issue, we propose a Neutral Identity Representation (NIR) for single-image head animation. Instead of directly animating the reconstructed source avatar, our method first restores the input head into the NIR, a canonical expression-neutral identity state that removes expression-dependent variations while preserving identity-specific geometry and appearance. This representation serves as the identity-only foundation for subsequent animation, preventing source-expression interference when new expressions are introduced. Based on the NIR, we transfer target facial motion through 3DMM-guided deformation and identity-aware geometric refinement. To achieve high-fidelity reconstruction, we introduce an iterative diffusion-guided refinement process that progressively enhances the rendered geometry and appearance details. We further employ a bias-sink training strategy to jointly leverage monocular video data and multi-view datasets, enabling complete full-head reconstruction while retaining effective motion supervision. Experiments demonstrate that our approach significantly reduces source-expression leakage and achieves more accurate, identity-consistent, and high-fidelity full-head reenactment compared with existing one-shot avatar methods.</p>
