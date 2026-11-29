@@ -1,245 +1,427 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Learning Neutral Identity Representations for Single-Image Head Animation</title>
-    <meta
-      name="description"
-      content="Project page for Learning Neutral Identity Representations for Single-Image Head Animation."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.24/dist/css/bulma-carousel.min.css"
-    />
-    <link rel="stylesheet" href="assets/styles.css" />
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.24/dist/js/bulma-carousel.min.js"
-    ></script>
-    <script defer src="assets/main.js"></script>
-  </head>
-  <body>
-    <section class="hero">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered">
-            <div class="column hero-column">
-              <div class="hero-lockup">
-                <img id="hero-logo" class="hero-logo is-hidden" alt="Project logo" />
-                <div class="hero-title-block">
-                  <h1 class="title is-3 publication-title">
-                    Learning Neutral Identity Representations<br />
-                    for Single-Image Head Animation
-                  </h1>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="hero teaser">
-      <div class="container is-max-desktop">
-        <div class="hero-body">
-          <div id="teaser-media"></div>
-          <h2 id="teaser-caption" class="subtitle section-caption">
-            Overview: Given a single input image, our method reconstructs an animatable 3D Gaussian head by first
-            recovering a Neutral Identity Representation (NIR) that removes source expression and pose while
-            preserving identity. This representation enables faithful expression transfer from driving inputs. In
-            contrast, existing methods such as LAM (He et al., 2025) often suffer from source-expression leakage
-            and identity distortion.
-          </h2>
-        </div>
-      </div>
-    </section>
-
-    <section class="section hero is-light">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
-            <h2 class="title is-3">Abstract</h2>
-            <div class="content has-text-justified abstract-copy">
-              <p>
-                Reconstructing animatable 3D head avatars from a single image is challenging, as the reconstructed
-                avatar must preserve the subject’s identity while accurately reproducing target facial expressions.
-                Existing one-shot avatar methods typically animate avatars directly from representations reconstructed
-                from the input image. Since the input image inevitably contains facial expressions, the reconstructed
-                representation often entangles identity with source expressions, leading to residual source-expression
-                leakage that interferes with target motion during reenactment. To address this issue, we propose
-                learning a Neutral Identity Representation (NIR) for single-image head animation. Instead of directly
-                animating the reconstructed source avatar, our method first restores the input head into the NIR, a
-                canonical expression-neutral identity state that removes expression-dependent variations while
-                preserving identity-specific geometry and appearance. This representation serves as the identity-only
-                foundation for subsequent animation, preventing source-expression interference when new expressions are
-                introduced. Building upon this representation, we introduce a two-stage deformation pipeline for
-                expression transfer. A coarse 3DMM-driven deformation first produces anatomically consistent facial
-                motion, followed by an identity-aware refinement module that injects identity-specific geometric
-                details into the Gaussian avatar representation. Experiments demonstrate that our approach
-                significantly reduces source-expression leakage and achieves more accurate and identity-consistent
-                reenactment compared to existing one-shot avatar methods.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="hero is-small">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <h2 class="title is-3 section-title">Method</h2>
-          <div id="method-primary"></div>
-          <h2 id="method-primary-caption" class="subtitle is-max-desktop section-caption">
-            Pipeline overview: Given a single source image, our method reconstructs a Neutral Identity
-            Representation (NIR), an expression-neutral Gaussian head that removes transient facial motions while
-            preserving identity-specific geometry and appearance. Expressions from the driving image are then
-            transferred through 3DMM-based motion parameters with identity-aware refinement, enabling natural and
-            identity-consistent reenactment across diverse expressions.
-          </h2>
-        </div>
-      </div>
-
-      <div id="method-secondary-block" class="hero-body is-hidden">
-        <div class="container is-max-desktop">
-          <h2 id="method-secondary-title" class="title is-4 section-subtitle is-hidden"></h2>
-          <div id="method-secondary"></div>
-          <h2 id="method-secondary-caption" class="subtitle is-max-desktop section-caption is-hidden"></h2>
-        </div>
-      </div>
-    </section>
-
-    <section class="hero is-small is-light">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <h2 id="gallery-caption" class="subtitle is-max-desktop section-caption is-hidden"></h2>
-          <div id="gallery-carousel" class="carousel results-carousel"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="hero is-small">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <h2 class="title is-3 section-title">Baseline Comparisons</h2>
-          <h2 id="baseline-intro" class="subtitle is-max-desktop section-caption is-hidden"></h2>
-          <div id="baseline-slider" class="baseline-slider is-hidden">
-            <button
-              id="baseline-prev"
-              class="baseline-arrow"
-              type="button"
-              aria-label="Previous baseline comparison"
-            >
-              &#8249;
-            </button>
-            <div class="baseline-viewport">
-              <div id="baseline-track" class="baseline-track"></div>
-            </div>
-            <button
-              id="baseline-next"
-              class="baseline-arrow"
-              type="button"
-              aria-label="Next baseline comparison"
-            >
-              &#8250;
-            </button>
-          </div>
-          <div id="baseline-dots" class="baseline-dots is-hidden"></div>
-          <h2 id="baseline-caption-a" class="subtitle is-max-desktop section-caption is-hidden"></h2>
-          <h2 id="baseline-caption-b" class="subtitle is-max-desktop section-caption is-hidden"></h2>
-        </div>
-      </div>
-    </section>
-
-    <section class="hero is-small is-light">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <h2 class="title is-3 section-title">More Results</h2>
-          <div class="more-results-stack">
-            <div class="more-results-block">
-              <h2 class="title is-4 section-subtitle">Expression Removal Results</h2>
-              <div id="expression-removal-guide" class="expression-removal-guide is-hidden">
-                <p id="expression-removal-row-top" class="expression-removal-guide-item is-hidden"></p>
-                <p id="expression-removal-row-bottom" class="expression-removal-guide-item is-hidden"></p>
-              </div>
-              <h2 id="expression-removal-caption" class="subtitle is-max-desktop section-caption is-hidden"></h2>
-              <div id="expression-removal-slider" class="expression-removal-slider is-hidden">
-                <button
-                  id="expression-removal-prev"
-                  class="expression-removal-arrow"
-                  type="button"
-                  aria-label="Previous expression removal slide"
-                >
-                  &#8249;
-                </button>
-                <div class="expression-removal-viewport">
-                  <div id="expression-removal-track" class="expression-removal-track"></div>
-                </div>
-                <button
-                  id="expression-removal-next"
-                  class="expression-removal-arrow"
-                  type="button"
-                  aria-label="Next expression removal slide"
-                >
-                  &#8250;
-                </button>
-              </div>
-              <div id="expression-removal-dots" class="expression-removal-dots is-hidden"></div>
-            </div>
-            <div class="more-results-block">
-              <h2 class="title is-4 section-subtitle">Ablation Study</h2>
-              <div id="more-results-a" class="more-results-grid"></div>
-            </div>
-            <div class="more-results-block">
-              <h2 class="title is-4 section-subtitle">Editing of appearance and lighting</h2>
-              <div id="more-results-b" class="more-results-grid"></div>
-            </div>
-            <div class="more-results-block">
-              <h2 class="title is-4 section-subtitle">Cross-Reenactment Results</h2>
-              <div id="more-results-c" class="more-results-grid"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer project-footer">
-      <div class="container is-max-desktop">
-        <div class="content has-text-centered">
-          <p>
-            This page was built using the
-            <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank"
-              >Academic Project Page Template</a
-            >
-            which was adopted from the
-            <a href="https://nerfies.github.io" target="_blank">Nerfies</a>
-            project page. Some elements were inspired by the
-            <a href="https://cat-4d.github.io" target="_blank">CAT4D</a>
-            project page. We use subjects from the
-            <a href="https://tobias-kirschstein.github.io/nersemble/" target="_blank">Nersemble</a>,
-            <a href="https://zielon.github.io/insta/" target="_blank">INSTA</a>,
-            <a href="https://github.com/NVlabs/ffhq-dataset" target="_blank">FFHQ</a>
-            and
-            <a href="https://wywu.github.io/projects/MEAD/MEAD.html" target="_blank">MEAD</a>
-            dataset for this website. We thank the corresponding authors and participants for their valuable
-            contributions to research. This website is licensed under a
-            <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank"
-              >Creative Commons Attribution-ShareAlike 4.0 International License</a
-            >.
-          </p>
-        </div>
-      </div>
-    </footer>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning Neutral Identity Representations for Single-Image Head Animation</title>
+<meta name="description" content="Expression-neutral full-head Gaussian avatars from a single portrait, with iterative diffusion-guided refinement and identity-aware animation.">
+<link rel="stylesheet" href="assets/styles.css?v=20261129">
+<script src="assets/main.js?v=20261129" defer>
+</script>
+</head>
+<body>
+<header class="container">
+<h1>Learning Neutral Identity Representations<br class="desktop-break"> for Single-Image Head Animation</h1>
+<p class="lead">An expression-neutral full head.<br>Faithful motion. Consistent identity.</p>
+<nav aria-label="Page sections">
+<a href="#results">Results</a>
+<a href="#method">Method</a>
+<a href="#comparisons">Comparisons</a>
+<a href="#evaluation">Evaluation</a>
+</nav>
+</header>
+<main>
+<div class="container hero">
+<figure>
+<a href="assets/update/teaser.png" target="_blank" aria-label="Enlarge Reenactment across source identities and driving expressions">
+<img src="assets/update/teaser.png" alt="Reenactment across source identities and driving expressions" loading="lazy">
+</a>
+<figcaption>Given a single portrait, we reconstruct an expression-neutral full-head Gaussian avatar, refine its appearance, and transfer the target motion through identity-aware deformation.</figcaption>
+</figure>
+</div>
+<section id="abstract">
+<div class="container">
+<h2>Abstract</h2>
+<p class="abstract">Reconstructing animatable 3D full-head avatars from a single image is challenging, as the reconstructed avatar must preserve the subject’s identity while accurately reproducing target facial expressions and recovering complete high-fidelity head appearance. Existing one-shot avatar methods typically animate avatars directly from representations reconstructed from the input image. Since the input image inevitably contains facial expressions, the reconstructed representation often entangles identity with source expressions, leading to residual source-expression leakage that interferes with target motion during reenactment. To address this issue, we propose a Neutral Identity Representation (NIR) for single-image head animation. Instead of directly animating the reconstructed source avatar, our method first restores the input head into the NIR, a canonical expression-neutral identity state that removes expression-dependent variations while preserving identity-specific geometry and appearance. This representation serves as the identity-only foundation for subsequent animation, preventing source-expression interference when new expressions are introduced. Based on the NIR, we transfer target facial motion through 3DMM-guided deformation and identity-aware geometric refinement. To achieve high-fidelity reconstruction, we introduce an iterative diffusion-guided refinement process that progressively enhances the rendered geometry and appearance details. We further employ a bias-sink training strategy to jointly leverage monocular video data and multi-view datasets, enabling complete full-head reconstruction while retaining effective motion supervision. Experiments demonstrate that our approach significantly reduces source-expression leakage and achieves more accurate, identity-consistent, and high-fidelity full-head reenactment compared with existing one-shot avatar methods.</p>
+</div>
+</section>
+<section id="results">
+<div class="container">
+<h2>Full-Head Reconstruction and Animation</h2>
+<p class="intro">A single portrait provides the identity; image or video drivers provide the motion.</p>
+<figure class="">
+<video controls muted loop playsinline preload="none" poster="assets/update/video-1.jpg">
+<source src="assets/update/video-1.mp4" type="video/mp4">
+</video>
+<figcaption>Cross-identity reenactment with video and image drivers. Source, driver, and our result are labeled within the video.</figcaption>
+</figure>
+<figure class="square-video">
+<video controls muted loop playsinline preload="none" poster="assets/update/video-2.jpg">
+<source src="assets/update/video-2.mp4" type="video/mp4">
+</video>
+<figcaption>Animation and novel-view rendering of the reconstructed full-head avatar.</figcaption>
+</figure>
+</div>
+</section>
+<section id="method">
+<div class="container">
+<h2>Method</h2>
+<figure>
+<a href="assets/update/pipeline.png" target="_blank" aria-label="Enlarge NIR reconstruction, iterative refinement, and expression driving pipeline">
+<img src="assets/update/pipeline.png" alt="NIR reconstruction, iterative refinement, and expression driving pipeline" loading="lazy">
+</a>
+<figcaption>The source encoder fuses identity, geometry, and motion features to reconstruct a neutral Gaussian head. Iterative refinement improves its appearance before the target expression is applied.</figcaption>
+</figure>
+<div class="method-grid">
+<article>
+<h3>Neutral identity reconstruction</h3>
+<p>DINOv2 identity features, 3DMM geometry, and PDFGC motion features are fused to predict an expression-neutral Gaussian avatar. Same-identity consistency and an ArcFace identity constraint separate transient expressions from identity.</p>
+</article>
+<article>
+<h3>Iterative diffusion-guided refinement</h3>
+<p>Render multiple views, enhance them with SDEdit, and optimize the Gaussian avatar against the enhanced images. Repeating this process improves appearance across viewpoints while keeping the neutral facial state fixed.</p>
+</article>
+<article>
+<h3>Identity-aware animation</h3>
+<p>3DMM vertex displacements provide coarse motion. An identity-conditioned refiner uses target motion features to predict residual Gaussian deformation for detailed expression transfer.</p>
+</article>
+<article>
+<h3>Joint monocular and multi-view training</h3>
+<p>Following FlexAvatar, separate bias-sink embeddings distinguish monocular video and multi-view supervision. The multi-view embedding is used at inference to support complete full-head reconstruction.</p>
+</article>
+</div>
+</div>
+</section>
+<section id="neutral">
+<div class="container">
+<h2>Neutral Identity Representation</h2>
+<figure>
+<a href="assets/update/neutralization.png" target="_blank" aria-label="Enlarge Source portraits and their expression-neutral reconstructed heads">
+<img src="assets/update/neutralization.png" alt="Source portraits and their expression-neutral reconstructed heads" loading="lazy">
+</a>
+<figcaption>Top: source images. Bottom: reconstructed neutral heads, with source pose and expression removed while preserving identity.</figcaption>
+</figure>
+<figure>
+<a href="assets/update/transfer.png" target="_blank" aria-label="Enlarge Portrait4D-v2 and HunyuanPortrait with original versus neutralized source images">
+<img src="assets/update/transfer.png" alt="Portrait4D-v2 and HunyuanPortrait with original versus neutralized source images" loading="lazy">
+</a>
+<figcaption>Neutralized source renders also improve the displayed reenactment examples from Portrait4D-v2 and HunyuanPortrait.</figcaption>
+</figure>
+</div>
+</section>
+<section id="comparisons">
+<div class="container">
+<h2>Comparisons</h2>
+<figure class="">
+<video controls muted loop playsinline preload="none" poster="assets/update/video-3.jpg">
+<source src="assets/update/video-3.mp4" type="video/mp4">
+</video>
+<figcaption>Reenactment comparison with CAP4D.</figcaption>
+</figure>
+<figure class="">
+<video controls muted loop playsinline preload="none" poster="assets/update/video-4.jpg">
+<source src="assets/update/video-4.mp4" type="video/mp4">
+</video>
+<figcaption>Reenactment comparison with LAM.</figcaption>
+</figure>
+<figure>
+<a href="assets/update/flexavatar.png" target="_blank">
+<img src="assets/update/flexavatar.png" alt="Reenactment and back-head reconstruction compared with FlexAvatar" loading="lazy">
+</a>
+<figcaption>Comparison with FlexAvatar on cross-identity reenactment and back-head reconstruction.</figcaption>
+</figure>
+<figure>
+<a href="assets/update/full-head.png" target="_blank" aria-label="Enlarge Full-head comparison with HQ-Head, ID-Sculpt, and FaceLift">
+<img src="assets/update/full-head.png" alt="Full-head comparison with HQ-Head, ID-Sculpt, and FaceLift" loading="lazy">
+</a>
+<figcaption>Frontal, side, and back views compare reconstruction quality with HQ-Head, ID-Sculpt, and FaceLift.</figcaption>
+</figure>
+</div>
+</section>
+<section id="refinement">
+<div class="container">
+<h2>Iterative Refinement</h2>
+<figure>
+<a href="assets/update/refinement.png" target="_blank" aria-label="Enlarge Full model compared with no iterative diffusion-guided refinement">
+<img src="assets/update/refinement.png" alt="Full model compared with no iterative diffusion-guided refinement" loading="lazy">
+</a>
+<figcaption>Iterative diffusion-guided refinement improves the appearance of both visible facial regions and the back of the head.</figcaption>
+</figure>
+<figure>
+<a href="assets/update/iterations.png" target="_blank" aria-label="Enlarge Appearance over successive refinement iterations">
+<img src="assets/update/iterations.png" alt="Appearance over successive refinement iterations" loading="lazy">
+</a>
+<figcaption>Progression from the initial reconstruction through successive refinement rounds.</figcaption>
+</figure>
+</div>
+</section>
+<section id="evaluation">
+<div class="container">
+<h2>Evaluation</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="VFHQ quantitative comparison">
+<table>
+<caption>Quantitative comparison on VFHQ</caption>
+<thead>
+<tr>
+<th rowspan="2">Method</th>
+<th colspan="6">Self reenactment</th>
+<th colspan="3">Cross reenactment</th>
+</tr>
+<tr>
+<th>PSNR ↑</th>
+<th>SSIM ↑</th>
+<th>LPIPS ↓</th>
+<th>CSIM ↑</th>
+<th>AED ↓</th>
+<th>APD ↓</th>
+<th>CSIM ↑</th>
+<th>AED ↓</th>
+<th>APD ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">AvatarArtist</th>
+<td>17.65</td>
+<td>0.563</td>
+<td>0.294</td>
+<td>0.465</td>
+<td>0.234</td>
+<td>0.545</td>
+<td>0.364</td>
+<td>0.324</td>
+<td>0.678</td>
+</tr>
+<tr>
+<th scope="row">LivePortrait</th>
+<td>19.95</td>
+<td>0.726</td>
+<td>0.211</td>
+<td>0.537</td>
+<td>0.199</td>
+<td>0.385</td>
+<td>0.407</td>
+<td>0.279</td>
+<td>0.551</td>
+</tr>
+<tr>
+<th scope="row">X-Portrait</th>
+<td>19.96</td>
+<td>0.786</td>
+<td>0.192</td>
+<td>0.701</td>
+<td>0.138</td>
+<td>0.186</td>
+<td>0.530</td>
+<td>0.259</td>
+<td>0.277</td>
+</tr>
+<tr>
+<th scope="row">GOHA</th>
+<td>20.15</td>
+<td>0.770</td>
+<td>0.149</td>
+<td>0.664</td>
+<td>0.176</td>
+<td>0.173</td>
+<td>0.518</td>
+<td>0.274</td>
+<td>0.261</td>
+</tr>
+<tr>
+<th scope="row">CVTHead</th>
+<td>18.43</td>
+<td>0.706</td>
+<td>0.317</td>
+<td>0.504</td>
+<td>0.186</td>
+<td>0.224</td>
+<td>0.374</td>
+<td>0.261</td>
+<td>0.311</td>
+</tr>
+<tr>
+<th scope="row">GPAvatar</th>
+<td>21.04</td>
+<td>0.807</td>
+<td>0.150</td>
+<td>0.722</td>
+<td>0.132</td>
+<td>0.189</td>
+<td>0.564</td>
+<td>0.255</td>
+<td>0.328</td>
+</tr>
+<tr>
+<th scope="row">Real3DPortrait</th>
+<td>20.88</td>
+<td>0.780</td>
+<td>0.154</td>
+<td>0.801</td>
+<td>0.150</td>
+<td>0.268</td>
+<td>0.663</td>
+<td>0.296</td>
+<td>0.411</td>
+</tr>
+<tr>
+<th scope="row">Portrait4D</th>
+<td>20.35</td>
+<td>0.741</td>
+<td>0.191</td>
+<td>0.765</td>
+<td>0.144</td>
+<td>0.205</td>
+<td>0.596</td>
+<td>0.286</td>
+<td>0.258</td>
+</tr>
+<tr>
+<th scope="row">Portrait4D-v2</th>
+<td>21.34</td>
+<td>0.791</td>
+<td>0.144</td>
+<td>0.803</td>
+<td>0.117</td>
+<td>0.187</td>
+<td>0.656</td>
+<td>0.268</td>
+<td>0.273</td>
+</tr>
+<tr>
+<th scope="row">CAP4D</th>
+<td>22.13</td>
+<td>0.828</td>
+<td>0.113</td>
+<td>0.826</td>
+<td>0.109</td>
+<td>0.125</td>
+<td>0.653</td>
+<td>0.291</td>
+<td>0.247</td>
+</tr>
+<tr>
+<th scope="row">GAGAvatar</th>
+<td>21.83</td>
+<td>0.818</td>
+<td>0.122</td>
+<td>0.816</td>
+<td>0.111</td>
+<td>0.135</td>
+<td>0.633</td>
+<td>0.253</td>
+<td>0.247</td>
+</tr>
+<tr>
+<th scope="row">LAM</th>
+<td>22.65</td>
+<td>0.829</td>
+<td>0.109</td>
+<td>0.822</td>
+<td>0.102</td>
+<td>0.134</td>
+<td>0.651</td>
+<td>0.250</td>
+<td>0.356</td>
+</tr>
+<tr class="ours">
+<th scope="row">Ours</th>
+<td>23.64</td>
+<td>0.844</td>
+<td>0.095</td>
+<td>0.835</td>
+<td>0.093</td>
+<td>0.119</td>
+<td>0.693</td>
+<td>0.241</td>
+<td>0.232</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>Ablation study</h3>
+<figure>
+<a href="assets/update/ablation.png" target="_blank" aria-label="Enlarge Effect of removing the expression refiner, identity injection, or neutral reconstruction">
+<img src="assets/update/ablation.png" alt="Effect of removing the expression refiner, identity injection, or neutral reconstruction" loading="lazy">
+</a>
+<figcaption>The full model is compared with individual components removed.</figcaption>
+</figure>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Ablation results">
+<table>
+<caption>Self reenactment on VFHQ</caption>
+<thead>
+<tr>
+<th>Variant</th>
+<th>PSNR ↑</th>
+<th>SSIM ↑</th>
+<th>LPIPS ↓</th>
+<th>CSIM ↑</th>
+<th>AED ↓</th>
+<th>APD ↓</th>
+<th>AKD ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">w/o refinement</th>
+<td>19.08</td>
+<td>0.785</td>
+<td>0.125</td>
+<td>0.748</td>
+<td>0.119</td>
+<td>0.140</td>
+<td>0.139</td>
+</tr>
+<tr>
+<th scope="row">w/o neutralization</th>
+<td>21.56</td>
+<td>0.808</td>
+<td>0.127</td>
+<td>0.742</td>
+<td>0.118</td>
+<td>0.144</td>
+<td>0.137</td>
+</tr>
+<tr>
+<th scope="row">w/o identity injection</th>
+<td>22.03</td>
+<td>0.819</td>
+<td>0.116</td>
+<td>0.757</td>
+<td>0.110</td>
+<td>0.136</td>
+<td>0.134</td>
+</tr>
+<tr>
+<th scope="row">w/o expression refiner</th>
+<td>22.34</td>
+<td>0.832</td>
+<td>0.112</td>
+<td>0.764</td>
+<td>0.105</td>
+<td>0.131</td>
+<td>0.132</td>
+</tr>
+<tr class="ours">
+<th scope="row">Full</th>
+<td>23.64</td>
+<td>0.844</td>
+<td>0.095</td>
+<td>0.835</td>
+<td>0.093</td>
+<td>0.119</td>
+<td>0.121</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="note">↑ Higher is better. ↓ Lower is better. Driving speed: 57.2 FPS on a single A100 GPU; this measures animation, not the preceding reconstruction and refinement.</p>
+</div>
+</section>
+<section id="editing">
+<div class="container">
+<h2>Appearance and Lighting Editing</h2>
+<figure class="">
+<video controls muted loop playsinline preload="none" poster="assets/update/video-5.jpg">
+<source src="assets/update/video-5.mp4" type="video/mp4">
+</video>
+<figcaption>Edited reference portraits are reconstructed and animated with the same pipeline.</figcaption>
+</figure>
+</div>
+</section>
+</main>
+<footer class="container">
+<p>Page adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> and <a href="https://nerfies.github.io/">Nerfies</a>, with elements inspired by <a href="https://cat-4d.github.io/">CAT4D</a>. This website is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+</footer>
+</body>
 </html>
