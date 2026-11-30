@@ -124,8 +124,8 @@ const pageConfig = {
       b: [
         {
           kind: "video",
-          src: "assets/media/videos/editing_reenactment.mp4",
-          poster: "assets/media/images/editing_reenactment_poster.png",
+          src: "assets/update/relighting-editing.mp4",
+          poster: "assets/update/relighting-editing.jpg",
           label: "",
         },
       ],
