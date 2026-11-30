@@ -22,7 +22,7 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.24/dist/css/bulma-carousel.min.css"
     />
-    <link rel="stylesheet" href="assets/styles.css?v=20261130-citation" />
+    <link rel="stylesheet" href="assets/styles.css?v=20261130-method-references" />
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.24/dist/js/bulma-carousel.min.js"
@@ -70,7 +70,7 @@
       </div>
     </section>
 
-    <section id="abstract" class="section hero is-light">
+    <section id="abstract" class="section hero">
       <div class="container is-max-desktop">
         <div class="columns is-centered has-text-centered">
           <div class="column abstract-column">
@@ -167,6 +167,10 @@
             </button>
           </div>
           <div id="baseline-dots" class="baseline-dots is-hidden"></div>
+          <div class="method-reference baseline-references">
+            <p><a href="https://felixtaubner.github.io/cap4d/" target="_blank" rel="noopener">CAP4D: Creating Animatable 4D Portrait Avatars with Morphable Multi-View Diffusion Models</a>. Taubner et al., CVPR 2025.</p>
+            <p><a href="https://aigc3d.github.io/projects/LAM/" target="_blank" rel="noopener">LAM: Large Avatar Model for One-shot Animatable Gaussian Head</a>. He et al., SIGGRAPH 2025.</p>
+          </div>
           <h2 id="baseline-caption-a" class="subtitle is-max-desktop section-caption is-hidden"></h2>
           <h2 id="baseline-caption-b" class="subtitle is-max-desktop section-caption is-hidden"></h2>
         </div>
@@ -281,12 +285,14 @@
 <video controls muted loop playsinline preload="none" poster="assets/update/video-3.jpg">
 <source src="assets/update/video-3.mp4" type="video/mp4">
 </video>
+<figcaption class="method-reference"><a href="https://felixtaubner.github.io/cap4d/" target="_blank" rel="noopener">CAP4D: Creating Animatable 4D Portrait Avatars with Morphable Multi-View Diffusion Models</a>. Taubner et al., CVPR 2025.</figcaption>
 </figure>
 <h2>Comparison with LAM</h2>
 <figure class="">
 <video controls muted loop playsinline preload="none" poster="assets/update/video-4.jpg">
 <source src="assets/update/video-4.mp4" type="video/mp4">
 </video>
+<figcaption class="method-reference"><a href="https://aigc3d.github.io/projects/LAM/" target="_blank" rel="noopener">LAM: Large Avatar Model for One-shot Animatable Gaussian Head</a>. He et al., SIGGRAPH 2025.</figcaption>
 </figure>
 
 
@@ -294,17 +300,6 @@
 </section>
 </div>
 
-    <section class="hero is-small" id="citation">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <h2 class="title is-3 has-text-centered">BibTeX</h2>
-          <pre class="citation-code"><code>@misc{luo_nir,
-  title = {Learning Neutral Identity Representations for Single-Image Head Animation},
-  author = {Luo, Yiming and Yang, Molan and Ghosh, Abhijeet},
-  url = {https://nir-head-animation.github.io/}
-}</code></pre>
-        </div>
-      </div>
-    </section>
+
   </body>
 </html>
