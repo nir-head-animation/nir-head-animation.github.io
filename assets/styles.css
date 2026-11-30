@@ -746,3 +746,13 @@ h1.title.publication-title {
 @media (max-width: 760px) { h1.title.publication-title { font-size: clamp(14px, 3.6vw, 28.8px); } }
 
 .method-reference, #latest-update .method-reference { font-size: 12px; line-height: 1.5; }
+
+/* Main title one size above author information. */
+h1.publication-title, h1.title.publication-title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+@media (max-width: 720px) {
+  h1.publication-title, h1.title.publication-title { font-size: 20px; }
+}
