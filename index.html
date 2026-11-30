@@ -22,12 +22,12 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.24/dist/css/bulma-carousel.min.css"
     />
-    <link rel="stylesheet" href="assets/styles.css?v=20261129-abstract-caption" />
+    <link rel="stylesheet" href="assets/styles.css?v=20261130-subjects" />
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.24/dist/js/bulma-carousel.min.js"
     ></script>
-    <script defer src="assets/main.js?v=20261129-description"></script>
+    <script defer src="assets/main.js?v=20261130-subjects"></script>
   </head>
   <body>
     <section class="hero">
@@ -151,7 +151,7 @@
           <h2 class="title is-3 section-title">More Results</h2>
           <div class="more-results-stack">
             <div class="more-results-block">
-              <h2 class="title is-4 section-subtitle">Expression Removal Results</h2>
+              <h2 class="title is-4 section-subtitle">NIR</h2>
               <div id="expression-removal-guide" class="expression-removal-guide is-hidden">
                 <p id="expression-removal-row-top" class="expression-removal-guide-item is-hidden"></p>
                 <p id="expression-removal-row-bottom" class="expression-removal-guide-item is-hidden"></p>
@@ -162,7 +162,7 @@
                   id="expression-removal-prev"
                   class="expression-removal-arrow"
                   type="button"
-                  aria-label="Previous expression removal slide"
+                  aria-label="Previous NIR examples"
                 >
                   &#8249;
                 </button>
@@ -173,7 +173,7 @@
                   id="expression-removal-next"
                   class="expression-removal-arrow"
                   type="button"
-                  aria-label="Next expression removal slide"
+                  aria-label="Next NIR examples"
                 >
                   &#8250;
                 </button>
@@ -203,9 +203,46 @@
 <h2>Reconstruction and Animation</h2>
 <p class="intro">A single portrait provides the identity; image or video drivers provide the motion.</p>
 <figure class="">
-<video controls muted loop playsinline preload="none" poster="assets/update/video-1.jpg">
-<source src="assets/update/video-1.mp4" type="video/mp4">
-</video>
+<div class="subject-player">
+<video id="subject-video" controls muted loop playsinline preload="metadata" src="assets/update/people/person-01.mp4"></video>
+<div class="subject-options" role="group" aria-label="Choose a source identity">
+<button type="button" class="subject-option" data-subject="person-01" aria-label="Play subject 1" aria-pressed="true"><img src="assets/update/people/person-01.jpg" alt="Subject 1" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-02" aria-label="Play subject 2" aria-pressed="false"><img src="assets/update/people/person-02.jpg" alt="Subject 2" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-03" aria-label="Play subject 3" aria-pressed="false"><img src="assets/update/people/person-03.jpg" alt="Subject 3" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-04" aria-label="Play subject 4" aria-pressed="false"><img src="assets/update/people/person-04.jpg" alt="Subject 4" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-05" aria-label="Play subject 5" aria-pressed="false"><img src="assets/update/people/person-05.jpg" alt="Subject 5" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-06" aria-label="Play subject 6" aria-pressed="false"><img src="assets/update/people/person-06.jpg" alt="Subject 6" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-07" aria-label="Play subject 7" aria-pressed="false"><img src="assets/update/people/person-07.jpg" alt="Subject 7" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-08" aria-label="Play subject 8" aria-pressed="false"><img src="assets/update/people/person-08.jpg" alt="Subject 8" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-09" aria-label="Play subject 9" aria-pressed="false"><img src="assets/update/people/person-09.jpg" alt="Subject 9" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-10" aria-label="Play subject 10" aria-pressed="false"><img src="assets/update/people/person-10.jpg" alt="Subject 10" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-11" aria-label="Play subject 11" aria-pressed="false"><img src="assets/update/people/person-11.jpg" alt="Subject 11" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-12" aria-label="Play subject 12" aria-pressed="false"><img src="assets/update/people/person-12.jpg" alt="Subject 12" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-13" aria-label="Play subject 13" aria-pressed="false"><img src="assets/update/people/person-13.jpg" alt="Subject 13" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-14" aria-label="Play subject 14" aria-pressed="false"><img src="assets/update/people/person-14.jpg" alt="Subject 14" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-15" aria-label="Play subject 15" aria-pressed="false"><img src="assets/update/people/person-15.jpg" alt="Subject 15" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-16" aria-label="Play subject 16" aria-pressed="false"><img src="assets/update/people/person-16.jpg" alt="Subject 16" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-17" aria-label="Play subject 17" aria-pressed="false"><img src="assets/update/people/person-17.jpg" alt="Subject 17" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-18" aria-label="Play subject 18" aria-pressed="false"><img src="assets/update/people/person-18.jpg" alt="Subject 18" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-19" aria-label="Play subject 19" aria-pressed="false"><img src="assets/update/people/person-19.jpg" alt="Subject 19" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-20" aria-label="Play subject 20" aria-pressed="false"><img src="assets/update/people/person-20.jpg" alt="Subject 20" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-21" aria-label="Play subject 21" aria-pressed="false"><img src="assets/update/people/person-21.jpg" alt="Subject 21" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-22" aria-label="Play subject 22" aria-pressed="false"><img src="assets/update/people/person-22.jpg" alt="Subject 22" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-23" aria-label="Play subject 23" aria-pressed="false"><img src="assets/update/people/person-23.jpg" alt="Subject 23" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-24" aria-label="Play subject 24" aria-pressed="false"><img src="assets/update/people/person-24.jpg" alt="Subject 24" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-26" aria-label="Play subject 25" aria-pressed="false"><img src="assets/update/people/person-26.jpg" alt="Subject 25" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-27" aria-label="Play subject 26" aria-pressed="false"><img src="assets/update/people/person-27.jpg" alt="Subject 26" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-28" aria-label="Play subject 27" aria-pressed="false"><img src="assets/update/people/person-28.jpg" alt="Subject 27" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-29" aria-label="Play subject 28" aria-pressed="false"><img src="assets/update/people/person-29.jpg" alt="Subject 28" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-30" aria-label="Play subject 29" aria-pressed="false"><img src="assets/update/people/person-30.jpg" alt="Subject 29" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-31" aria-label="Play subject 30" aria-pressed="false"><img src="assets/update/people/person-31.jpg" alt="Subject 30" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-32" aria-label="Play subject 31" aria-pressed="false"><img src="assets/update/people/person-32.jpg" alt="Subject 31" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-33" aria-label="Play subject 32" aria-pressed="false"><img src="assets/update/people/person-33.jpg" alt="Subject 32" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-35" aria-label="Play subject 33" aria-pressed="false"><img src="assets/update/people/person-35.jpg" alt="Subject 33" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-37" aria-label="Play subject 34" aria-pressed="false"><img src="assets/update/people/person-37.jpg" alt="Subject 34" width="72" height="72" loading="lazy"></button>
+<button type="button" class="subject-option" data-subject="person-39" aria-label="Play subject 35" aria-pressed="false"><img src="assets/update/people/person-39.jpg" alt="Subject 35" width="72" height="72" loading="lazy"></button>
+</div>
+</div>
 <figcaption>Cross-identity reenactment with video and image drivers. Source, driver, and our result are labeled within the video.</figcaption>
 </figure>
 <figure class="square-video">

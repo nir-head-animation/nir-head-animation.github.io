@@ -95,19 +95,19 @@ const pageConfig = {
     slides: [
       {
         kind: "image",
-        src: "assets/media/images/supp_exp1_slide_1.png",
+        src: "assets/media/images/nir-pair-1.svg",
       },
       {
         kind: "image",
-        src: "assets/media/images/supp_exp1_slide_2.png",
+        src: "assets/media/images/nir-pair-2.svg",
       },
       {
         kind: "image",
-        src: "assets/media/images/supp_exp1_slide_3.png",
+        src: "assets/media/images/nir-pair-3.svg",
       },
       {
         kind: "image",
-        src: "assets/media/images/supp_exp1_slide_4.png",
+        src: "assets/media/images/nir-pair-4.svg",
       },
     ],
   },
@@ -479,7 +479,7 @@ function renderExpressionRemoval() {
       dot.className = "expression-removal-dot";
       dot.type = "button";
       dot.dataset.index = String(index);
-      dot.setAttribute("aria-label", `Go to expression removal slide ${index + 1}`);
+      dot.setAttribute("aria-label", `Go to NIR examples ${index + 1}`);
       dot.setAttribute("aria-current", "false");
       return dot;
     }),
@@ -549,3 +549,16 @@ document.addEventListener("DOMContentLoaded", () => {
   renderMoreResults();
   initCarousels();
 });
+
+function initSubjectPicker() {
+  const player = document.getElementById('subject-video');
+  const buttons = Array.from(document.querySelectorAll('[data-subject]'));
+  if (!player) return;
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    player.src = `assets/update/people/${button.dataset.subject}.mp4`;
+    player.load();
+    player.play().catch(() => {});
+  }));
+}
+document.addEventListener('DOMContentLoaded', initSubjectPicker);

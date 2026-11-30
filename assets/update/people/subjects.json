@@ -1,0 +1,177 @@
+[
+  {
+    "id": "person-01",
+    "label": "Subject 1",
+    "duration": 9.2
+  },
+  {
+    "id": "person-02",
+    "label": "Subject 2",
+    "duration": 8.033
+  },
+  {
+    "id": "person-03",
+    "label": "Subject 3",
+    "duration": 10.9
+  },
+  {
+    "id": "person-04",
+    "label": "Subject 4",
+    "duration": 8.033
+  },
+  {
+    "id": "person-05",
+    "label": "Subject 5",
+    "duration": 8.033
+  },
+  {
+    "id": "person-06",
+    "label": "Subject 6",
+    "duration": 8.033
+  },
+  {
+    "id": "person-07",
+    "label": "Subject 7",
+    "duration": 8.033
+  },
+  {
+    "id": "person-08",
+    "label": "Subject 8",
+    "duration": 9.533
+  },
+  {
+    "id": "person-09",
+    "label": "Subject 9",
+    "duration": 9.4
+  },
+  {
+    "id": "person-10",
+    "label": "Subject 10",
+    "duration": 8.033
+  },
+  {
+    "id": "person-11",
+    "label": "Subject 11",
+    "duration": 8.033
+  },
+  {
+    "id": "person-12",
+    "label": "Subject 12",
+    "duration": 8.033
+  },
+  {
+    "id": "person-13",
+    "label": "Subject 13",
+    "duration": 8.033
+  },
+  {
+    "id": "person-14",
+    "label": "Subject 14",
+    "duration": 8.033
+  },
+  {
+    "id": "person-15",
+    "label": "Subject 15",
+    "duration": 9.533
+  },
+  {
+    "id": "person-16",
+    "label": "Subject 16",
+    "duration": 8.033
+  },
+  {
+    "id": "person-17",
+    "label": "Subject 17",
+    "duration": 9.2
+  },
+  {
+    "id": "person-18",
+    "label": "Subject 18",
+    "duration": 8.033
+  },
+  {
+    "id": "person-19",
+    "label": "Subject 19",
+    "duration": 1.5
+  },
+  {
+    "id": "person-20",
+    "label": "Subject 20",
+    "duration": 3.0
+  },
+  {
+    "id": "person-21",
+    "label": "Subject 21",
+    "duration": 1.5
+  },
+  {
+    "id": "person-22",
+    "label": "Subject 22",
+    "duration": 1.5
+  },
+  {
+    "id": "person-23",
+    "label": "Subject 23",
+    "duration": 1.5
+  },
+  {
+    "id": "person-24",
+    "label": "Subject 24",
+    "duration": 1.5
+  },
+  {
+    "id": "person-26",
+    "label": "Subject 25",
+    "duration": 1.5
+  },
+  {
+    "id": "person-27",
+    "label": "Subject 26",
+    "duration": 1.5
+  },
+  {
+    "id": "person-28",
+    "label": "Subject 27",
+    "duration": 1.5
+  },
+  {
+    "id": "person-29",
+    "label": "Subject 28",
+    "duration": 1.5
+  },
+  {
+    "id": "person-30",
+    "label": "Subject 29",
+    "duration": 1.5
+  },
+  {
+    "id": "person-31",
+    "label": "Subject 30",
+    "duration": 1.5
+  },
+  {
+    "id": "person-32",
+    "label": "Subject 31",
+    "duration": 1.5
+  },
+  {
+    "id": "person-33",
+    "label": "Subject 32",
+    "duration": 1.5
+  },
+  {
+    "id": "person-35",
+    "label": "Subject 33",
+    "duration": 1.5
+  },
+  {
+    "id": "person-37",
+    "label": "Subject 34",
+    "duration": 1.5
+  },
+  {
+    "id": "person-39",
+    "label": "Subject 35",
+    "duration": 1.5
+  }
+]
