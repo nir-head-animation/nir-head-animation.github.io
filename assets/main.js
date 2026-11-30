@@ -21,7 +21,7 @@ const pageConfig = {
       src: "assets/media/videos/dynamic_pipeline_overview.mp4",
       poster: "assets/media/images/dynamic_pipeline_overview_poster.png",
       caption:
-        "Dynamic pipeline: the source image is first restored to the Neutral Identity Representation and then animated into the final 4D Gaussian avatar.",
+        "",
     },
   },
   gallery: {
