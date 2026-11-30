@@ -5,7 +5,7 @@ const pageConfig = {
     src: "assets/media/images/teaser.png",
     poster: "",
     caption:
-      "Overview: Given a single input image, our method reconstructs an animatable 3D Gaussian head by first recovering a Neutral Identity Representation (NIR) that removes source expression and pose while preserving identity. This representation enables faithful expression transfer from driving inputs. In contrast, existing methods such as LAM (He et al., 2025) often suffer from source-expression leakage and identity distortion.",
+      "Overview: Given a single input image, our method reconstructs an animatable 3D Gaussian head by first recovering a Neutral Identity Representation (NIR) that removes source expression and pose while preserving identity. This representation enables faithful expression transfer from driving inputs. In contrast, existing methods such as LAM often suffer from source-expression leakage and identity distortion.",
   },
   method: {
     primary: {
