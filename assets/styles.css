@@ -720,7 +720,7 @@ figcaption, #latest-update figcaption {
 .title.is-3, .title.is-4, .section-title, .section-subtitle, #latest-update h2 {
   font-family: 'Lato', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Roboto, Helvetica, Arial, sans-serif;
 }
-h1.publication-title {
+h1.title.publication-title {
   font-size: 35.2px;
   font-weight: 400;
   line-height: 1.1;
@@ -743,6 +743,6 @@ h1.publication-title {
   .publication-authors, .publication-affiliations { font-size: 17px; }
   .title.is-3:not(h1), .section-title, #latest-update h2 { font-size: 25.6px; }
 }
-@media (max-width: 760px) { h1.publication-title { font-size: clamp(14px, 3.6vw, 28.8px); } }
+@media (max-width: 760px) { h1.title.publication-title { font-size: clamp(14px, 3.6vw, 28.8px); } }
 
 .method-reference, #latest-update .method-reference { font-size: 12px; line-height: 1.5; }
