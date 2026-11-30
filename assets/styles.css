@@ -702,3 +702,16 @@ figcaption, #latest-update figcaption {
 }
 
 #abstract .content, .abstract-copy { font-size: 14px; line-height: 1.5; }
+
+.citation-code {
+  margin: 0;
+  padding: 20px 24px;
+  color: #000;
+  background: #f5f5f5;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.citation-code code { color: #000; background: transparent; }
