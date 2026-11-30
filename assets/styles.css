@@ -687,3 +687,10 @@ figcaption, #latest-update figcaption {
 #latest-update .square-video { margin-left: auto; margin-right: auto; }
 #latest-update figcaption { margin: var(--caption-space) 0 0; }
 @media (max-width: 760px) { #latest-update section { padding-left: 16px; padding-right: 16px; } }
+
+/* Keep the opening animation close to the abstract. */
+#abstract { padding-bottom: 12px; }
+#abstract .columns { margin-bottom: 0; }
+#abstract .abstract-column { padding-bottom: 0; }
+#animation .hero-body { padding-top: 12px; }
+#animation video { aspect-ratio: 5 / 4; object-fit: cover; object-position: center bottom; }
