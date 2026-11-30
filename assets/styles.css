@@ -664,3 +664,26 @@ figcaption, #latest-update figcaption {
 .featured-demo video { display: block; width: 100%; height: auto; }
 .featured-demo figcaption { font-size: 16px; line-height: 1.5; }
 .orbit-demo { max-width: 600px; margin: 0 auto; }
+
+/* Consistent spacing across page sections and figure captions. */
+:root { --section-space: 32px; --subsection-space: 40px; --heading-space: 24px; --caption-space: 12px; }
+.hero .hero-body, .hero.is-small .hero-body { padding: var(--section-space) 24px; }
+.title.is-3, .title.is-4, .section-title, .section-subtitle { margin: 0 0 var(--heading-space); }
+.publication-title { margin: 0 auto; }
+.section-caption, .teaser .subtitle, .overview-frame + .subtitle, figcaption { margin: var(--caption-space) 0 0; }
+.title + p.section-caption { margin: 0 0 var(--heading-space); }
+@media (max-width: 760px) {
+  :root { --section-space: 24px; --subsection-space: 32px; --heading-space: 20px; }
+  .hero .hero-body, .hero.is-small .hero-body { padding-left: 16px; padding-right: 16px; }
+}
+
+.hero-body > .container > .columns { margin-top: 0; margin-bottom: 0; }
+.hero-body > .container > .columns > .column { padding-top: 0; padding-bottom: 0; }
+.more-results-stack { gap: var(--subsection-space); }
+#latest-update section { padding: var(--section-space) 24px; }
+#latest-update h2 { margin: 0 0 var(--heading-space); }
+#latest-update figure { margin: 0; }
+#latest-update figure + figure, #latest-update figure + h2 { margin-top: var(--subsection-space); }
+#latest-update .square-video { margin-left: auto; margin-right: auto; }
+#latest-update figcaption { margin: var(--caption-space) 0 0; }
+@media (max-width: 760px) { #latest-update section { padding-left: 16px; padding-right: 16px; } }
