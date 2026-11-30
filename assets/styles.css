@@ -663,7 +663,7 @@ figcaption, #latest-update figcaption {
 .featured-demo { margin: 0; }
 .featured-demo video { display: block; width: 100%; height: auto; }
 .featured-demo figcaption { font-size: 16px; line-height: 1.5; }
-.orbit-demo { max-width: 600px; margin: 0 auto; }
+.animation-demo { max-width: 600px; margin: 0 auto; }
 
 /* Consistent spacing across page sections and figure captions. */
 :root { --section-space: 32px; --subsection-space: 40px; --heading-space: 24px; --caption-space: 12px; }
