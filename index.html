@@ -22,7 +22,7 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.24/dist/css/bulma-carousel.min.css"
     />
-    <link rel="stylesheet" href="assets/styles.css?v=20261130-subjects" />
+    <link rel="stylesheet" href="assets/styles.css?v=20261130-featured" />
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.24/dist/js/bulma-carousel.min.js"
@@ -79,6 +79,33 @@
 <p>Reconstructing animatable 3D head avatars from a single image is challenging, as the reconstructed avatar must preserve the subject’s identity while accurately reproducing target facial expressions. Existing one-shot avatar methods typically animate avatars directly from representations reconstructed from the input image. Since the input image inevitably contains facial expressions, the reconstructed representation often entangles identity with source expressions, leading to residual source-expression leakage that interferes with target motion during reenactment. To address this issue, we propose a Neutral Identity Representation (NIR) for single-image head animation. Instead of directly animating the reconstructed source avatar, our method first restores the input head into the NIR, a canonical expression-neutral identity state that removes expression-dependent variations while preserving identity-specific geometry and appearance. This representation serves as the identity-only foundation for subsequent animation, preventing source-expression interference when new expressions are introduced. Based on the NIR, we transfer target facial motion through 3DMM-guided deformation and identity-aware geometric refinement. To achieve high-fidelity reconstruction, we introduce an iterative diffusion-guided refinement process that progressively enhances the rendered geometry and appearance details. We further employ a bias-sink training strategy to jointly leverage monocular video data and multi-view datasets, retaining effective motion supervision. Experiments demonstrate that our approach significantly reduces source-expression leakage and achieves more accurate, identity-consistent, and high-fidelity head reenactment compared with existing one-shot avatar methods.</p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="relighting" class="hero is-small">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <h2 class="title is-3 section-title">Relighting</h2>
+          <figure class="featured-demo">
+            <video controls muted loop playsinline preload="none" poster="assets/update/video-5.jpg">
+              <source src="assets/update/video-5.mp4" type="video/mp4">
+            </video>
+            <figcaption class="section-caption">Edited reference portraits are reconstructed and animated with the same pipeline.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="orbit" class="hero is-small">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <h2 class="title is-3 section-title">Orbit</h2>
+          <figure class="featured-demo orbit-demo">
+            <video controls muted loop playsinline preload="none" poster="assets/update/orbit.jpg">
+              <source src="assets/update/orbit.mp4" type="video/mp4">
+            </video>
+          </figure>
         </div>
       </div>
     </section>
@@ -271,17 +298,6 @@
 </figure>
 
 
-</div>
-</section>
-<section id="updated-editing">
-<div class="container">
-<h2>Appearance and Lighting Editing</h2>
-<figure class="">
-<video controls muted loop playsinline preload="none" poster="assets/update/video-5.jpg">
-<source src="assets/update/video-5.mp4" type="video/mp4">
-</video>
-<figcaption>Edited reference portraits are reconstructed and animated with the same pipeline.</figcaption>
-</figure>
 </div>
 </section>
 </div>
