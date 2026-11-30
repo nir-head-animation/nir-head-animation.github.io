@@ -694,3 +694,9 @@ figcaption, #latest-update figcaption {
 #abstract .abstract-column { padding-bottom: 0; }
 #animation .hero-body { padding-top: 12px; }
 #animation video { aspect-ratio: 5 / 4; object-fit: cover; object-position: center bottom; }
+
+/* Keep the publication title on two balanced lines. */
+.publication-title span { display: block; white-space: nowrap; }
+@media (max-width: 760px) {
+  .publication-title { font-size: clamp(14px, 3.6vw, 27px); line-height: 1.2; }
+}
