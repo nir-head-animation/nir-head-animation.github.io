@@ -29,6 +29,21 @@
     ></script>
     <script defer src="assets/main.js?v=20261130-remove-citation"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" />
+    <style>
+      /* Frame the posters and videos alike, leaving the native controls intact. */
+      #method-secondary video { --frame: 2940 / 884; }
+      #more-results-c video, #subject-video { --frame: 1536 / 466; }
+      #updated-comparisons .lam-demo { --frame: 1172 / 644; }
+      #updated-comparisons .cap-demo { --frame: 2032 / 512; --anchor: left center; }
+      :is(#method-secondary video, #more-results-c video, #subject-video,
+          #updated-comparisons video:is(.cap-demo, .lam-demo)):not(:fullscreen) {
+        width: 100%;
+        height: auto;
+        aspect-ratio: var(--frame);
+        object-fit: cover;
+        object-position: var(--anchor, center bottom);
+      }
+    </style>
   </head>
   <body>
     <section class="hero">
@@ -288,14 +303,14 @@
 <div class="container">
 <h2>Comparison with CAP4D</h2>
 <figure class="">
-<video controls muted loop playsinline preload="none" poster="assets/update/video-3.jpg">
+<video class="cap-demo" controls muted loop playsinline preload="none" poster="assets/update/video-3.jpg">
 <source src="assets/update/video-3.mp4" type="video/mp4">
 </video>
 <figcaption class="method-reference">[1] Felix Taubner, Ruihang Zhang, Mathieu Tuli, and David B. Lindell. <a href="https://felixtaubner.github.io/cap4d/" target="_blank" rel="noopener">CAP4D: Creating Animatable 4D Portrait Avatars with Morphable Multi-View Diffusion Models</a>. <em>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em>, 2025.</figcaption>
 </figure>
 <h2>Comparison with LAM</h2>
 <figure class="">
-<video controls muted loop playsinline preload="none" poster="assets/update/video-4.jpg">
+<video class="lam-demo" controls muted loop playsinline preload="none" poster="assets/update/video-4.jpg">
 <source src="assets/update/video-4.mp4" type="video/mp4">
 </video>
 <figcaption class="method-reference">[2] Yisheng He, Xiaodong Gu, Xiaodan Ye, Chao Xu, Zhengyi Zhao, Yuan Dong, Weihao Yuan, Zilong Dong, and Liefeng Bo. <a href="https://aigc3d.github.io/projects/LAM/" target="_blank" rel="noopener">LAM: Large Avatar Model for One-shot Animatable Gaussian Head</a>. <em>ACM SIGGRAPH Conference Papers</em>, 2025.</figcaption>
